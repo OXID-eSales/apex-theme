@@ -13,6 +13,7 @@
                 {% block checkout_basketcontents_basketitem %}
                     {% set basketproduct = basketitemlist[basketindex] %}
                     {% set oArticle = basketitem.getArticle() %}
+                    {% set showNoticeListButton = basketNoticeListButtonFunction != 'hide' and not (basketitem.isBundle() and basketNoticeListButtonFunction == 'move') %}
                     {% set oAttributes = oArticle.getAttributesDisplayableInBasket() %}
                     <div class="row" id="list_cartItem_{{ loop.index }}">
                         <div class="col-img">
@@ -48,7 +49,7 @@
                                                 {% endif %}
                                             </div>
 
-                                            {% if editable and (not basketitem.isBundle() or basketNoticeListButtonFunction != 'hide') %}
+                                            {% if editable and (not basketitem.isBundle() or showNoticeListButton) %}
                                                 <div class="btn-group d-lg-none ms-auto">
                                                     <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                                         <svg aria-hidden="true">
@@ -64,7 +65,7 @@
                                                             </button>
                                                         </li>
                                                         {% endif %}
-                                                        {% if basketNoticeListButtonFunction != 'hide' %}
+                                                        {% if showNoticeListButton %}
                                                         <li>
                                                             <button
                                                                     type="button"
@@ -320,7 +321,7 @@
                                                                 </button>
                                                                 {% endif %}
 
-                                                            {% if basketNoticeListButtonFunction != 'hide' %}
+                                                            {% if showNoticeListButton %}
                                                                 <button
                                                                 type="button"
                                                                 class="btn btn-noticelist{% if basketNoticeListButtonFunction == 'move' and oxcmp_user.getId() is not empty %} js-remove{% endif %}"
